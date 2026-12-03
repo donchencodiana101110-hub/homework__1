@@ -53,3 +53,55 @@ print("Изменяем реку...")
 map.set_river("Nil")
 print("Новая река:", map._river)
 
+print()
+
+# 3. Приватный
+
+class SecretDiary:
+    def __init__(self, owner, password):
+        self.__owner = owner
+        self.__password = password
+        self.__notes = []
+
+    def get_owner(self):
+        return self.__owner
+
+    def add_note(self, password, note):
+        if password == self.__password:
+            self.__notes.append(note)
+            print("Запись добавлена.")
+        else:
+            print("Неверный пароль.")
+
+    def show_notes(self, password):
+        if password == self.__password:
+            print("Записи:", self.__notes)
+        else:
+            print("Доступ запрещен.")
+
+    def change_password(self, old_password, new_password):
+        if old_password == self.__password:
+            self.__password = new_password
+            print("Пароль изменен.")
+
+secret_diary = SecretDiary ("Alice", "1011")
+
+print("Владелец:", secret_diary.get_owner())
+
+print("\n---Добавление записей---")
+secret_diary.add_note("1011", "Сегодня был хороший день.")
+secret_diary.add_note("1011", "Я изучаю Python.")
+
+print("\n---Просмотр записей---")
+secret_diary.show_notes("1011")
+
+print("\n---Проверка неправильного пвроля---")
+secret_diary.show_notes("0029")
+
+print("\n---Изменение пароля---")
+secret_diary.change_password("1011", "2022")
+
+print("\n---Проверка нового пароля---")
+secret_diary.show_notes("2022")
+
+
